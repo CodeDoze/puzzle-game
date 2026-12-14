@@ -3,8 +3,37 @@
  */
 (() => {
   // Wait for the DOM to be fully loaded before running the main function
+  //  tout le code du jeu va entre les accolades du DOMContentLoaded, avant le });
   document.addEventListener('DOMContentLoaded', () => {
-    console.log('DOM fully loaded and parsed. Todo: the rest.');
+    const grille = document.querySelector('#grid-container');
+    const boutonStart = document.querySelector('#btn-start');
+    const plateau = document.querySelector('.board');
+    const nCoups = document.querySelector('.stat-moves .stat-value');
+    const nTemps = document.querySelector('.stat-time .stat-value');
+    const cadreVictoire = document.querySelector('.win');
+    const resumeVictoire = document.querySelector('.win-meta');
+    const boutonRejouer = document.querySelector('.btn-win');
+    const tailleGrille = Number(plateau.dataset.size);
+    const nombreCase = tailleGrille * tailleGrille;
+
+    const creerBlocRanger = () => {
+      const bloc = [];
+      for (let i = 1; i <= nombreCase - 1; i++) {
+        bloc.push(i);
+      }
+      bloc.push(0);
+      return bloc;
+      //push()-> Je prends un tableau vide. Pour chaque nombre de 1 à 15, je l'ajoute à la fin du tableau. Ensuite j'ajoute 0, puis je renvoie le tableau.
+    };
+    // console.log(creerBlocRanger());
+
+    const tuiles = creerBlocRanger();
+    for (const valeur of tuiles) {
+      const tuile = document.createElement('div');
+      tuile.classList.add('grid-tile');
+      tuile.textContent = valeur;
+      grille.append(tuile);
+    }
   });
 
   // Handle unmanaged errors
