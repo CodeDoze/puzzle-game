@@ -25,13 +25,16 @@
       return bloc;
       //push()-> Je prends un tableau vide. Pour chaque nombre de 1 à 15, je l'ajoute à la fin du tableau. Ensuite j'ajoute 0, puis je renvoie le tableau.
     };
-    // console.log(creerBlocRanger());
 
+    // Affiche les tuiles dans la grille à partir d'un tableau
     const tuiles = creerBlocRanger();
     for (const valeur of tuiles) {
       const tuile = document.createElement('div');
       tuile.classList.add('grid-tile');
-      tuile.textContent = valeur;
+      if (valeur !== 0) {
+        tuile.textContent = valeur;
+      }
+
       grille.append(tuile);
     }
   });
