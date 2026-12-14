@@ -28,15 +28,17 @@
 
     // Affiche les tuiles dans la grille à partir d'un tableau
     const tuiles = creerBlocRanger();
-    for (const valeur of tuiles) {
-      const tuile = document.createElement('div');
-      tuile.classList.add('grid-tile');
-      if (valeur !== 0) {
-        tuile.textContent = valeur;
+    const afficherGrille = () => {
+      for (const valeur of tuiles) {
+        const tuile = document.createElement('div');
+        tuile.classList.add('grid-tile');
+        if (valeur !== 0) {
+          tuile.textContent = valeur;
+        }
+        grille.append(tuile);
       }
-
-      grille.append(tuile);
-    }
+    };
+    afficherGrille();
   });
 
   // Handle unmanaged errors
