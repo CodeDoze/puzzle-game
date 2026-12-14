@@ -29,6 +29,8 @@
     // Affiche les tuiles dans la grille à partir d'un tableau
     const tuiles = creerBlocRanger();
     const afficherGrille = () => {
+      grille.replaceChildren();
+
       for (const valeur of tuiles) {
         const tuile = document.createElement('div');
         tuile.classList.add('grid-tile');
@@ -39,6 +41,8 @@
       }
     };
     afficherGrille();
+    // repere la case vide
+    const positionVide = tuiles.indexOf(0);
   });
 
   // Handle unmanaged errors
